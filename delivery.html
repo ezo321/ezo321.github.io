@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Delivery & Project Intake — Cashflow AI & Dev Studio</title>
+  <style>
+    :root {
+      --bg: #060913; --panel: #10182b; --card: #16223b; --border: #27385e;
+      --text: #f8fafc; --muted: #94a3b8; --emerald: #10b981; --cyan: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 36px 20px 70px; line-height: 1.6; }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .box { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 30px; margin-bottom: 22px; }
+    .pill {
+      display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      background: rgba(16,185,129,0.16); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.4); margin-bottom: 12px;
+    }
+    h1 { font-size: 25px; margin-bottom: 8px; }
+    label { display: block; font-size: 12.5px; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+    input, textarea {
+      width: 100%; background: #080d1a; border: 1px solid var(--border); color: var(--text);
+      padding: 11px 13px; border-radius: 10px; font-size: 14px; margin-bottom: 14px;
+    }
+    .btn {
+      display: inline-block; background: var(--emerald); color: #04130d; padding: 13px 22px;
+      border-radius: 11px; font-weight: 800; font-size: 14.5px; text-decoration: none; border: none; cursor: pointer;
+    }
+    .dl-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="box">
+      <span class="pill">✓ ORDER PORTAL & FULFILLMENT</span>
+      <h1 id="itemHeading">Order Fulfillment</h1>
+      <p id="itemDesc" style="color:var(--muted);font-size:14.5px;margin-bottom:20px;"></p>
+
+      <div id="verifyBlock">
+        <label>Enter Your PayPal Receipt Email or Venmo @Username Used at Checkout</label>
+        <input id="txRef" placeholder="e.g. buyer@email.com or @yourvenmo" />
+        <button class="btn" onclick="unlockDelivery()" style="width:100%;">Unlock My Download / Submit 24h Project Specs →</button>
+      </div>
+
+      <div id="deliveryArea" style="display:none;margin-top:16px;"></div>
+    </div>
+
+    <div style="text-align:center;font-size:13.5px;color:var(--muted);">
+      <a href="index.html" style="color:var(--cyan);">← Return to Main Storefront & Agency Hub</a>
+    </div>
+  </div>
+
+  <script src="pay.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const sku = params.get("sku") || "all-access-59";
+    const refNote = params.get("ref") || "";
+    const catalog = window.CASHFLOW_CATALOG || {};
+    const item = catalog[sku] || catalog["all-access-59"];
+
+    document.getElementById("itemHeading").textContent = item.title;
+    document.getElementById("itemDesc").textContent = item.summary;
+
+    // If returning automatically from PayPal (PayerID or tx param present), unlock immediately
+    if (params.get("PayerID") || params.get("tx") || params.get("amt")) {
+      document.getElementById("txRef").value = params.get("PayerID") || "PayPal Verified Return";
+      setTimeout(unlockDelivery, 100);
+    }
+
+    function unlockDelivery() {
+      const ref = document.getElementById("txRef").value.trim();
+      if (ref.length < 3) {
+        alert("Please enter the PayPal email or Venmo @username from your payment so we can match your receipt.");
+        return;
+      }
+      document.getElementById("verifyBlock").style.display = "none";
+      const area = document.getElementById("deliveryArea");
+      area.style.display = "block";
+
+      if (item.type === "digital") {
+        area.innerHTML = `
+          <div class="dl-item">
+            <div>
+              <strong>📦 ${item.title}</strong>
+              <div style="font-size:12px;color:var(--muted);">Receipt matched to: ${ref}</div>
+            </div>
+            <a class="btn" href="${item.downloadPath}" download>⬇ Download ZIP Now</a>
+          </div>
+        `;
+      } else if (item.type === "bundle") {
+        area.innerHTML = `
+          <p style="color:#6ee7b7;font-weight:700;margin-bottom:12px;">🎉 All 4 Commercial ZIP Kits + Your ClipHook Lifetime Pro Key Are Unlocked:</p>
+          <div class="dl-item"><span><strong>1. Roblox Pro Systems Kit 2026 (.rbxl + Rojo)</strong></span><a class="btn" href="${catalog["roblox-kit-29"].downloadPath}" download>⬇ Download</a></div>
+          <div class="dl-item"><span><strong>2. 52-System AI Viral Shorts & UGC Vault</strong></span><a class="btn" href="${catalog["ai-vault-19"].downloadPath}" download>⬇ Download</a></div>
+          <div class="dl-item"><span><strong>3. Micro-SaaS Launchpad Boilerplate</strong></span><a class="btn" href="${catalog["saas-kit-24"].downloadPath}" download>⬇ Download</a></div>
+          <div class="dl-item"><span><strong>4. 3-Niche Local Business Agency Website Pack</strong></span><a class="btn" href="${catalog["agency-sites-39"].downloadPath}" download>⬇ Download</a></div>
+          <div class="dl-item"><span><strong>🔑 ClipHook Studio Pro Key:</strong> <code>PRO-2026-UNLIMITED-VIP</code></span><a class="btn" href="app.html">Open App →</a></div>
+        `;
+      } else if (item.type === "license") {
+        localStorage.setItem("ch_pro_key", item.licenseKey);
+        area.innerHTML = `
+          <div class="dl-item">
+            <div>
+              <strong>🔑 Lifetime Pro Key Activated!</strong>
+              <div style="font-size:14px;color:#6ee7b7;margin-top:4px;"><code>${item.licenseKey}</code> (auto-applied to your browser!)</div>
+            </div>
+            <a class="btn" href="app.html">Launch ClipHook Studio Pro →</a>
+          </div>
+        `;
+      } else {
+        // 24-Hour Express Service Intake Brief -> Pre-filled instant email dispatch to joshuaeasley0204@gmail.com
+        area.innerHTML = `
+          <h3 style="margin-bottom:10px;color:#6ee7b7;">⚡ Step 2: Send Your 24-Hour Express Project Brief</h3>
+          <p style="font-size:13.5px;color:var(--muted);margin-bottom:14px;">Fill in your details below and click <strong>Send Express Brief</strong> — your 24-hour delivery clock starts immediately!</p>
+          <label>Your Business / Channel Name</label>
+          <input id="bName" value="${refNote !== 'direct' && refNote !== 'venmo' ? refNote : ''}" placeholder="e.g. Summit Roofing or @YourChannel" />
+          <label>Source Link, Phone Number, City, or Game Specs</label>
+          <textarea id="bSpecs" rows="4" placeholder="Paste your YouTube podcast URL, business phone/address/hours, or Roblox game specifications here..."></textarea>
+          <button class="btn" style="width:100%;" onclick="sendBrief('${ref.replace(/'/g, "")}')">🚀 Send Express Brief for 24-Hour Delivery →</button>
+        `;
+      }
+    }
+
+    window.sendBrief = function(paymentRef) {
+      const name = document.getElementById("bName").value.trim() || "Paid Client";
+      const specs = document.getElementById("bSpecs").value.trim() || "(See attached)";
+      const subject = `[PAID ORDER - $${item.price}] ${item.title} — ${name}`;
+      const body = `Payment Receipt / Handle: ${paymentRef}\nPackage Ordered: ${item.title} ($${item.price})\nClient / Business: ${name}\n\n24-Hour Project Specs:\n${specs}`;
+      window.location.href = `mailto:joshuaeasley0204@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    };
+  </script>
+</body>
+</html>

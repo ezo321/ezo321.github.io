@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobile Auto Detailing & Ceramic Coating — Instant Online Quote</title>
+  <style>
+    :root { --bg: #07090e; --panel: #101521; --card: #171e2e; --border: #28334d; --gold: #f59e0b; --text: #f8fafc; --muted: #94a3b8; --green: #10b981; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 80px; }
+    .claim-bar {
+      background: linear-gradient(90deg, #064e3b, #0f172a); border-bottom: 2px solid var(--green);
+      padding: 11px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .claim-btn {
+      background: var(--green); color: #03140c; border: none; padding: 9px 18px;
+      border-radius: 999px; font-weight: 900; font-size: 13px; cursor: pointer;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .brand { font-size: 20px; font-weight: 900; letter-spacing: -0.02em; }
+    .brand span { color: var(--gold); }
+    .hero { padding: 64px 0 46px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: center; }
+    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; padding: 38px 0; } }
+    .pill { display: inline-block; padding: 5px 13px; border-radius: 999px; background: rgba(245,158,11,0.15); color: #fcd34d; font-size: 12px; font-weight: 800; margin-bottom: 14px; }
+    h1 { font-size: clamp(30px, 4.6vw, 48px); line-height: 1.12; margin-bottom: 14px; }
+    .calc-box { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+    label { display: block; font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+    select, input { width: 100%; background: #0a0e17; border: 1px solid var(--border); color: var(--text); padding: 11px; border-radius: 10px; margin-bottom: 12px; font-size: 14px; }
+    .quote-total { background: var(--card); border: 1px solid var(--gold); border-radius: 12px; padding: 14px; text-align: center; margin-bottom: 14px; }
+    .gold-btn { display: block; width: 100%; text-align: center; background: linear-gradient(135deg, #f59e0b, #d97706); color: #111827; padding: 13px; border-radius: 11px; font-weight: 900; text-decoration: none; font-size: 15px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin: 36px 0 56px; }
+    .c { background: var(--card); border: 1px solid var(--border); border-radius: 15px; padding: 22px; }
+    .mobile-dock {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #0f172a; border-top: 1px solid var(--border);
+      padding: 12px 18px; display: flex; gap: 12px; justify-content: center; z-index: 90;
+    }
+    .dock-btn { flex: 1; max-width: 240px; text-align: center; padding: 12px; border-radius: 10px; font-weight: 800; text-decoration: none; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="claim-bar">
+    <div style="font-size:13px;">
+      ⚡ <strong>LIVE PREVIEW FOR <span class="js-biz-upper">APEX MOBILE DETAILING</span>:</strong> Get this exact custom mobile site + instant quote calculator live on your domain in 24h for <strong>$150 flat</strong> (zero monthly fees).
+    </div>
+    <button class="claim-btn" onclick="claimThisSite()">Claim & Launch My Site — $150 →</button>
+  </div>
+
+  <div class="wrap">
+    <nav>
+      <div class="brand">🚘 <span class="js-biz">Apex Mobile Detailing</span></div>
+      <a class="js-tel-link" href="tel:5550192834" style="color:var(--gold);font-weight:800;text-decoration:none;">📞 <span class="js-phone">(555) 019-2834</span></a>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <span class="pill">★ 5.0 RATED MOBILE SERVICE IN <span class="js-city-upper">YOUR AREA</span></span>
+        <h1>Showroom Gloss Delivered Right to Your Driveway in <span class="js-city">Your City</span>.</h1>
+        <p style="color:var(--muted);font-size:17px;margin-bottom:22px;">We bring spotless deionized water, commercial steam extraction, and multi-year ceramic protection straight to your home or office—zero waiting rooms.</p>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:#cbd5e1;">
+          <span>✓ 100% Mobile Water & Power</span>
+          <span>✓ Same-Week Booking</span>
+          <span>✓ Satisfaction Guaranteed</span>
+        </div>
+      </div>
+
+      <div class="calc-box">
+        <h3 style="margin-bottom:12px;font-size:18px;">⚡ 10-Second Instant Detail Quote</h3>
+        <label>1. Select Vehicle Size</label>
+        <select id="vehSize" onchange="calcDetail()">
+          <option value="0">Coupe / Sedan</option>
+          <option value="35">Mid-Size SUV / Crossover (+$35)</option>
+          <option value="65">Full-Size Truck / 3-Row SUV (+$65)</option>
+        </select>
+        <label>2. Select Detailing Package</label>
+        <select id="pkgType" onchange="calcDetail()">
+          <option value="149">Full Interior Steam & Shampoo Reset ($149)</option>
+          <option value="199" selected>Inside + Outside Showroom Detail ($199)</option>
+          <option value="449">1-Step Paint Enhancement + Ceramic Sealant ($449)</option>
+        </select>
+        <div class="quote-total">
+          <div style="font-size:12px;color:var(--muted);">Estimated Driveway Price</div>
+          <div id="estOut" style="font-size:32px;font-weight:900;color:var(--gold);">$199</div>
+        </div>
+        <a id="smsBookBtn" href="sms:5550192834" class="gold-btn">📲 Text Us This Quote to Book Slot →</a>
+      </div>
+    </section>
+
+    <section class="cards">
+      <div class="c">
+        <h3 style="margin-bottom:6px;">🧼 Deep Interior Extraction</h3>
+        <p style="color:var(--muted);font-size:14px;">Hot-water carpet extraction, leather conditioning, pet-hair & odor elimination, and UV dash protection.</p>
+      </div>
+      <div class="c">
+        <h3 style="margin-bottom:6px;">✨ Paint Correction & Ceramic</h3>
+        <p style="color:var(--muted);font-size:14px;">Removes swirl marks and locks in mirror depth with hydrophobic ceramic coatings that shed dirt for years.</p>
+      </div>
+      <div class="c">
+        <h3 style="margin-bottom:6px;">⭐ Trusted by <span class="js-city">Local</span> Drivers</h3>
+        <p style="color:var(--muted);font-size:14px;">"Booked on my phone in 30 seconds—my truck looked newer than the day I bought it off the lot."</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="mobile-dock">
+    <a class="dock-btn js-tel-link" href="tel:5550192834" style="background:#1e293b;color:#fff;">📞 Call Now</a>
+    <a id="dockSms" class="dock-btn" href="sms:5550192834" style="background:var(--gold);color:#111827;">💬 Text for Availability</a>
+  </div>
+
+  <script src="../../pay.js"></script>
+  <script>
+    const q = new URLSearchParams(window.location.search);
+    const biz = q.get("biz") || "Apex Mobile Detailing";
+    const city = q.get("city") || "Your City";
+    const phone = q.get("phone") || "(555) 019-2834";
+    const digits = phone.replace(/[^0-9+]/g, "") || "5550192834";
+
+    document.title = `${biz} — Mobile Auto Detailing in ${city}`;
+    document.querySelectorAll(".js-biz").forEach(el => el.textContent = biz);
+    document.querySelectorAll(".js-biz-upper").forEach(el => el.textContent = biz.toUpperCase());
+    document.querySelectorAll(".js-city").forEach(el => el.textContent = city);
+    document.querySelectorAll(".js-city-upper").forEach(el => el.textContent = city.toUpperCase());
+    document.querySelectorAll(".js-phone").forEach(el => el.textContent = phone);
+    document.querySelectorAll(".js-tel-link").forEach(el => el.href = `tel:${digits}`);
+
+    function calcDetail() {
+      const v = parseInt(document.getElementById("vehSize").value, 10);
+      const p = parseInt(document.getElementById("pkgType").value, 10);
+      const total = v + p;
+      document.getElementById("estOut").textContent = `$${total}`;
+      const pkgText = document.getElementById("pkgType").selectedOptions[0].text.split("(")[0].trim();
+      const vehText = document.getElementById("vehSize").selectedOptions[0].text.split("(")[0].trim();
+      const msg = `Hi ${biz}! I used your online calculator (${vehText} - ${pkgText}, est. $${total}) and want to check availability this week.`;
+      const smsHref = `sms:${digits}?body=${encodeURIComponent(msg)}`;
+      document.getElementById("smsBookBtn").href = smsHref;
+      document.getElementById("dockSms").href = smsHref;
+    }
+    calcDetail();
+
+    window.claimThisSite = function() {
+      window.openCheckout("local-site-150", `${biz} - ${city}`);
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cashflow AI & Dev Studio — Official Links & Express Checkout</title>
+  <style>
+    :root { --bg: #060913; --card: #121a2f; --border: #253456; --text: #f8fafc; --muted: #94a3b8; --emerald: #10b981; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #162447 0%, var(--bg) 60%);
+      color: var(--text); min-height: 100vh; display: flex; justify-content: center; padding: 34px 18px;
+    }
+    .bio { max-width: 450px; width: 100%; text-align: center; }
+    .avatar { width: 82px; height: 82px; border-radius: 50%; border: 2px solid var(--emerald); object-fit: cover; margin-bottom: 10px; }
+    h1 { font-size: 21px; margin-bottom: 4px; }
+    p.sub { font-size: 13.5px; color: var(--muted); margin-bottom: 22px; }
+    .link-card {
+      display: block; width: 100%; text-align: left; background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 15px 18px; margin-bottom: 12px; text-decoration: none; color: var(--text);
+      cursor: pointer; transition: transform 0.14s, border-color 0.14s;
+    }
+    .link-card:hover { transform: translateY(-2px); border-color: var(--emerald); }
+    .link-card.featured { background: linear-gradient(135deg, rgba(16,185,129,0.2), rgba(56,189,248,0.12)); border-color: var(--emerald); }
+    .l-tag { font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: #6ee7b7; letter-spacing: 0.06em; }
+    .l-title { font-size: 15.5px; font-weight: 800; margin: 3px 0; }
+    .l-desc { font-size: 12.5px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="bio">
+    <img src="assets/youtube-avatar.png" alt="Avatar" class="avatar" />
+    <h1>Cashflow AI & Dev Studio</h1>
+    <p class="sub">24h Websites, Viral Shorts Packs, Roblox Systems & Instant AI Kits ⚡</p>
+
+    <a href="app.html" class="link-card featured">
+      <div class="l-tag">⚡ FREE BROWSER TOOL (3 RUNS/DAY)</div>
+      <div class="l-title">Launch ClipHook Viral Script Studio</div>
+      <div class="l-desc">Generate 3-second hooks, Shorts scripts & Whop banners free in browser.</div>
+    </a>
+
+    <button class="link-card" onclick="openCheckout('ai-vault-19')">
+      <div class="l-tag" style="color:#d8b4fe;">🔥 INSTANT DOWNLOAD · $19</div>
+      <div class="l-title">52-System AI Viral Shorts & UGC Prompt Vault</div>
+      <div class="l-desc">Interactive offline/web Vault App + n8n YouTube-to-Shorts workflow JSON.</div>
+    </button>
+
+    <button class="link-card" onclick="openCheckout('roblox-kit-29')">
+      <div class="l-tag" style="color:#38bdf8;">🛡️ INSTANT DOWNLOAD · $29</div>
+      <div class="l-title">Roblox Pro Systems Kit 2026 (.RBXL + Rojo)</div>
+      <div class="l-desc">Session-locked DataService, Rate-Limited Remotes, ProcessReceipt & Crates.</div>
+    </button>
+
+    <button class="link-card" onclick="openCheckout('shorts-pack-75')">
+      <div class="l-tag" style="color:#fbbf24;">🎬 24-HOUR CREATOR SERVICE · $75</div>
+      <div class="l-title">Done-For-You: 10 Captioned Viral Shorts From Your Video</div>
+      <div class="l-desc">Cold-open hooks, kinetic captions, -14 LUFS audio & YouTube titles in 24h.</div>
+    </button>
+
+    <button class="link-card" onclick="openCheckout('all-access-59')">
+      <div class="l-tag" style="color:#6ee7b7;">📦 SAVE $52 · $59 MEGA BUNDLE</div>
+      <div class="l-title">All-Access 4-Kit Agency, SaaS & Game-Dev Bundle</div>
+      <div class="l-desc">All 4 commercial ZIP downloads + Lifetime ClipHook Studio Pro Key.</div>
+    </button>
+
+    <a href="index.html" class="link-card">
+      <div class="l-tag" style="color:#93c5fd;">🌐 FULL PORTFOLIO & LIVE DEMOS</div>
+      <div class="l-title">Explore Main Storefront & $150 Local Website Demos →</div>
+      <div class="l-desc">Test live Roofing, Auto Detailing & Landscaping calculators + streaming Shorts.</div>
+    </a>
+  </div>
+
+  <script src="pay.js"></script>
+</body>
+</html>
