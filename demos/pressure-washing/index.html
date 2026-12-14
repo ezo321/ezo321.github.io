@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pressure Washing, House Softwash & Paver Sealing — Instant Online Quote</title>
+  <style>
+    :root { --bg: #050c17; --panel: #0d182b; --card: #14243e; --border: #253d68; --cyan: #38bdf8; --emerald: #10b981; --text: #f8fafc; --muted: #94a3b8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 80px; }
+    .claim-bar {
+      background: linear-gradient(90deg, #064e3b, #0f172a); border-bottom: 2px solid var(--emerald);
+      padding: 11px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .claim-btn { background: var(--emerald); color: #03140c; border: none; padding: 9px 18px; border-radius: 999px; font-weight: 900; font-size: 13px; cursor: pointer; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .brand { font-size: 20px; font-weight: 900; }
+    .hero { padding: 60px 0 44px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: center; }
+    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; padding: 36px 0; } }
+    .pill { display: inline-block; padding: 5px 13px; border-radius: 999px; background: rgba(56,189,248,0.16); color: #7dd3fc; font-size: 12px; font-weight: 800; margin-bottom: 14px; }
+    h1 { font-size: clamp(30px, 4.6vw, 46px); line-height: 1.13; margin-bottom: 14px; }
+    .calc-box { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 24px; }
+    label { display: block; font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+    select { width: 100%; background: #07101f; border: 1px solid var(--border); color: var(--text); padding: 11px; border-radius: 10px; margin-bottom: 12px; font-size: 14px; }
+    .quote-total { background: var(--card); border: 1px solid var(--cyan); border-radius: 12px; padding: 14px; text-align: center; margin-bottom: 14px; }
+    .cta-btn { display: block; width: 100%; text-align: center; background: var(--cyan); color: #041320; padding: 13px; border-radius: 11px; font-weight: 900; text-decoration: none; font-size: 15px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin: 34px 0 56px; }
+    .c { background: var(--card); border: 1px solid var(--border); border-radius: 15px; padding: 22px; }
+    .mobile-dock { position: fixed; bottom: 0; left: 0; right: 0; background: #091322; border-top: 1px solid var(--border); padding: 12px 18px; display: flex; gap: 12px; justify-content: center; z-index: 90; }
+    .dock-btn { flex: 1; max-width: 240px; text-align: center; padding: 12px; border-radius: 10px; font-weight: 800; text-decoration: none; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="claim-bar">
+    <div style="font-size:13px;">
+      ⚡ <strong>LIVE PREVIEW FOR <span class="js-biz-upper">HYDROBLAST PRESSURE WASHING</span>:</strong> Add this 10-second SMS quote calculator + mobile site to your business in 24h for <strong>$150 flat</strong> ($0/mo fees).
+    </div>
+    <button class="claim-btn" onclick="claimThisSite()">Claim & Launch My Site — $150 →</button>
+  </div>
+
+  <div class="wrap">
+    <nav>
+      <div class="brand">💦 <span class="js-biz">HydroBlast Pressure Washing</span></div>
+      <a class="js-tel-link" href="tel:5550169922" style="color:var(--cyan);font-weight:800;text-decoration:none;">📞 <span class="js-phone">(555) 016-9922</span></a>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <span class="pill">✨ COMMERCIAL SURFACE CLEANING & SOFTWASH · <span class="js-city-upper">LOCAL AREA</span></span>
+        <h1>Restore Bright Concrete, Spotless Siding & Sealed Pavers in <span class="js-city">Your City</span>.</h1>
+        <p style="color:var(--muted);font-size:17px;margin-bottom:22px;">Erase years of oil stains, algae, rust, and grime safely with commercial rotary surface cleaners and plant-safe low-pressure house softwashing.</p>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:#cbd5e1;">
+          <span>✓ Zero-Streak Rotary Concrete Wash</span>
+          <span>✓ Plant-Safe House & Roof Softwash</span>
+          <span>✓ Insured & Same-Week Slots</span>
+        </div>
+      </div>
+
+      <div class="calc-box">
+        <h3 style="margin-bottom:12px;font-size:18px;">⚡ 10-Second Exterior Wash Quote</h3>
+        <label>1. Select Exterior Wash Package</label>
+        <select id="pwPkg" onchange="calcPw()">
+          <option value="149">Driveway, Sidewalk & Entryway Surface Wash ($149)</option>
+          <option value="295" selected>Full House Softwash + Driveway Combo ($295)</option>
+          <option value="440">Paver Deep Clean, Re-Sand & Sealant ($440+)</option>
+        </select>
+        <label>2. Property Size</label>
+        <select id="pwSize" onchange="calcPw()">
+          <option value="0">1-Story Home / 2-Car Driveway</option>
+          <option value="65" selected>2-Story Home / 3-Car Driveway (+$65)</option>
+          <option value="130">Large Estate / Extended Driveway (+$130)</option>
+        </select>
+        <div class="quote-total">
+          <div style="font-size:12px;color:var(--muted);">Estimated Instant Price</div>
+          <div id="pwOut" style="font-size:32px;font-weight:900;color:var(--cyan);">$360</div>
+        </div>
+        <a id="smsPwBtn" href="sms:5550169922" class="cta-btn">📲 Text Address to Lock In This Price →</a>
+      </div>
+    </section>
+
+    <section class="cards">
+      <div class="c">
+        <h3 style="margin-bottom:6px;">🛣️ Driveway & Patio Surface Restoration</h3>
+        <p style="color:var(--muted);font-size:14px;">High-flow commercial surface cleaners lift tire marks, mildew, and organic staining with zero zebra striping.</p>
+      </div>
+      <div class="c">
+        <h3 style="margin-bottom:6px;">🏡 Gentle House & Roof Softwashing</h3>
+        <p style="color:var(--muted);font-size:14px;">Kills black streaks and green algae at the root without damaging stucco, vinyl, paint, or roof shingles.</p>
+      </div>
+      <div class="c">
+        <h3 style="margin-bottom:6px;">🧱 Paver Cleaning & Wet-Look Sealing</h3>
+        <p style="color:var(--muted);font-size:14px;">Locks joint sand in place, blocks weeds, and enhances natural paver color across <span class="js-city">Your City</span> patios & pool decks.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="mobile-dock">
+    <a class="dock-btn js-tel-link" href="tel:5550169922" style="background:#14243e;color:#fff;">📞 Call Now</a>
+    <a id="dockPwSms" class="dock-btn" href="sms:5550169922" style="background:var(--cyan);color:#041320;">💬 Text Address for Quote</a>
+  </div>
+
+  <script src="../../pay.js"></script>
+  <script>
+    const q = new URLSearchParams(window.location.search);
+    const biz = q.get("biz") || "HydroBlast Pressure Washing";
+    const city = q.get("city") || "Your City";
+    const phone = q.get("phone") || "(555) 016-9922";
+    const digits = phone.replace(/[^0-9+]/g, "") || "5550169922";
+
+    document.title = `${biz} — Pressure Washing & Softwash in ${city}`;
+    document.querySelectorAll(".js-biz").forEach(el => el.textContent = biz);
+    document.querySelectorAll(".js-biz-upper").forEach(el => el.textContent = biz.toUpperCase());
+    document.querySelectorAll(".js-city").forEach(el => el.textContent = city);
+    document.querySelectorAll(".js-city-upper").forEach(el => el.textContent = city.toUpperCase());
+    document.querySelectorAll(".js-phone").forEach(el => el.textContent = phone);
+    document.querySelectorAll(".js-tel-link").forEach(el => el.href = `tel:${digits}`);
+
+    function calcPw() {
+      const tot = parseInt(document.getElementById("pwPkg").value, 10) + parseInt(document.getElementById("pwSize").value, 10);
+      document.getElementById("pwOut").textContent = `$${tot}`;
+      const pkg = document.getElementById("pwPkg").selectedOptions[0].text.split("(")[0].trim();
+      const msg = `Hi ${biz}! Used your online wash calculator (~$${tot} for ${pkg} in ${city}). Can I text my address to schedule?`;
+      const href = `sms:${digits}?body=${encodeURIComponent(msg)}`;
+      document.getElementById("smsPwBtn").href = href;
+      document.getElementById("dockPwSms").href = href;
+    }
+    calcPw();
+
+    window.claimThisSite = function() {
+      window.openCheckout("local-site-150", `${biz} - ${city}`);
+    };
+  </script>
+</body>
+</html>

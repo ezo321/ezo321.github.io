@@ -12,6 +12,10 @@
 
 ## Instant-Download Commercial Kits & Browser Tools
 - [ClipHook Studio Pro — Free Viral Script & Hook Generator](https://ezo321.github.io/app.html): 3 free runs/day in browser; $19 Lifetime Unlimited Pro Key.
+- [InvoiceSnap — Free Contractor & Freelancer PDF Invoice & Estimate Generator](https://ezo321.github.io/invoicesnap/)
+- [LuauShield — Free Roblox RemoteEvent Anti-Exploit Scanner & Crate Odds Calculator](https://ezo321.github.io/luaushield/)
+- [LocalQuote — No-Monthly-Fee Instant Price Calculator & SMS Lead Widget Builder](https://ezo321.github.io/localquote/)
+- [HookRank — Free YouTube Shorts, TikTok & Reels Retention Script Grader](https://ezo321.github.io/hookrank/)
 - [Roblox Pro Systems Kit 2026 ($29)](https://ezo321.github.io/guides/roblox-datastore-session-locking-kit.html)
 - [52-System AI Viral Shorts & TikTok Shop UGC Vault ($19)](https://ezo321.github.io/guides/tiktok-shop-ugc-ai-script-prompts.html)
 - [Cloudflare Worker + Stripe License Key Micro-SaaS Boilerplate ($24)](https://ezo321.github.io/guides/cloudflare-worker-stripe-micro-saas-boilerplate.html)
