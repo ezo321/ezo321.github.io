@@ -1,0 +1,18 @@
+# Cashflow AI & Dev Studio (https://ezo321.github.io/)
+
+> Fast 24-hour productized digital builds and production-verified developer/creator kits with instant PayPal & Venmo checkout.
+
+## Express 24-Hour Services
+- [24-Hour Local Business Mobile Website + Instant Quote Calculator ($150)](https://ezo321.github.io/#express-services): Mobile-first lead capture sites for auto detailing, roofing, landscaping, and local contractors.
+  - [Auto Detailing Interactive Demo](https://ezo321.github.io/demos/detailing/)
+  - [Roofing & Storm Repair Interactive Demo](https://ezo321.github.io/demos/roofing/)
+  - [Landscaping & Lawn Care Interactive Demo](https://ezo321.github.io/demos/landscaping/)
+- [24-Hour Podcast / YouTube to 10 Viral Captioned Shorts ($75)](https://ezo321.github.io/#video-portfolio): Cold-open hooks, pop-in kinetic captions, and -14 LUFS mastering ($35 4-clip starter trial available).
+- [24-Hour Hardened Roblox Game Core Loop ($100)](https://ezo321.github.io/#express-services): `--!strict` session-locked DataStores, rate-limited remotes, and 2026 odds-compliant crates.
+
+## Instant-Download Commercial Kits & Browser Tools
+- [ClipHook Studio Pro — Free Viral Script & Hook Generator](https://ezo321.github.io/app.html): 3 free runs/day in browser; $19 Lifetime Unlimited Pro Key.
+- [Roblox Pro Systems Kit 2026 ($29)](https://ezo321.github.io/guides/roblox-datastore-session-locking-kit.html)
+- [52-System AI Viral Shorts & TikTok Shop UGC Vault ($19)](https://ezo321.github.io/guides/tiktok-shop-ugc-ai-script-prompts.html)
+- [Cloudflare Worker + Stripe License Key Micro-SaaS Boilerplate ($24)](https://ezo321.github.io/guides/cloudflare-worker-stripe-micro-saas-boilerplate.html)
+- [Local Business Instant-Quote Website Templates ($39 / $150 Done-For-You)](https://ezo321.github.io/guides/local-business-instant-quote-website.html)

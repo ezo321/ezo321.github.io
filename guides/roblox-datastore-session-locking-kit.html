@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roblox Session-Locked DataStore, Anti-Exploit Remotes & 2026 Crate Odds Kit (.RBXL + Rojo)</title>
+  <meta name="description" content="Production-verified --!strict Luau Roblox framework with UpdateAsync session locking, os.clock() token-bucket remote rate limiting, idempotent ProcessReceipt, and PolicyService crate odds compliance." />
+  <link rel="canonical" href="https://ezo321.github.io/guides/roblox-datastore-session-locking-kit.html" />
+  <meta property="og:title" content="Roblox Pro Systems Kit 2026 — Session-Locked DataStore & Anti-Exploit Remotes" />
+  <meta property="og:description" content="0 errors, 0 warnings across luau-lsp --strict, selene & stylua. Instant .RBXL + Rojo source download ($29) or 24h custom integration ($100)." />
+  <meta property="og:image" content="https://ezo321.github.io/assets/cover-roblox-kit.png" />
+  <style>
+    body { font-family: 'Inter', -apple-system, sans-serif; background: #060913; color: #f8fafc; line-height: 1.7; padding: 36px 20px 70px; }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    img.hero-img { width: 100%; border-radius: 16px; border: 1px solid #253559; margin: 18px 0 24px; }
+    h1 { font-size: 32px; line-height: 1.2; margin-bottom: 12px; }
+    h2 { font-size: 22px; margin: 26px 0 10px; color: #38bdf8; }
+    pre { background: #0d1426; border: 1px solid #253559; border-radius: 12px; padding: 16px; overflow-x: auto; font-size: 13px; color: #cbd5e1; }
+    .cta-box { background: #111b33; border: 1px solid #10b981; border-radius: 16px; padding: 24px; margin-top: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .btn { background: #10b981; color: #03140c; border: none; padding: 12px 20px; border-radius: 10px; font-weight: 800; font-size: 14px; cursor: pointer; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a href="../index.html" style="color:#94a3b8;font-size:14px;text-decoration:none;">← Cashflow AI & Dev Studio</a>
+    <h1 style="margin-top:12px;">How to Prevent Roblox DataStore Wipes, Item Duping & `NaN` Remote Exploits in 2026</h1>
+    <p style="color:#94a3b8;">Why naive `SetAsync` scripts and unchecked `typeof(x) == "number"` remotes break live Roblox experiences—and how to drop in a static-verified `--!strict` architecture in 2 minutes.</p>
+    <img class="hero-img" src="../assets/cover-roblox-kit.png" alt="Roblox Pro Systems Kit 2026" />
+
+    <h2>1. The `NaN` RemoteEvent Exploit Most Shop Scripts Miss</h2>
+    <p>In Luau, `typeof(0/0) == "number"` evaluates to `true`, while both `NaN < 0` and `NaN > 999999` evaluate to `false`. Always guard server remotes with explicit `num == num and math.abs(num) ~= math.huge` alongside monotonic `os.clock()` token-bucket rate limiters.</p>
+    <pre>function NetService.sanitizeFiniteNumber(value: unknown, minVal: number, maxVal: number): number?
+    if typeof(value) ~= "number" then return nil end
+    local num = value :: number
+    if num ~= num or math.abs(num) == math.huge then return nil end
+    if num &lt; minVal or num &gt; maxVal then return nil end
+    return num
+end</pre>
+
+    <h2>2. Atomic `UpdateAsync` Session Locking & Idempotent `ProcessReceipt`</h2>
+    <p>Our **Roblox Pro Systems Kit (2026 Edition)** pairs `game.JobId` session locks inside `UpdateAsync` with atomic `PurchaseId` receipt deduplication and `PolicyService:GetPolicyInfoForPlayerAsync` crate odds disclosure—verified with **0 errors and 0 warnings** across `luau-lsp --strict`, `selene`, and `stylua`.</p>
+
+    <div class="cta-box">
+      <div>
+        <strong style="font-size:18px;">Get the Complete `.RBXL` + Rojo Source Kit Today</strong>
+        <div style="color:#94a3b8;font-size:13.5px;">Instant ZIP download ($29) or book a Done-For-You 24h Custom Integration ($100).</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn" onclick="openCheckout('roblox-kit-29')">Download Kit ($29) →</button>
+        <button class="btn" style="background:#f59e0b;" onclick="openCheckout('roblox-custom-100')">24h Custom Build ($100)</button>
+      </div>
+    </div>
+  </div>
+  <script src="../pay.js"></script>
+</body>
+</html>
